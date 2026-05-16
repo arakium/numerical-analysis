@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة التحليل العددي - قبل الامتحان</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Cairo', sans-serif;
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+min-height: 100vh;
+padding: 20px;
+color: #333;
+}
+
+.container {
+max-width: 1000px;
+margin: 0 auto;
+background: white;
+border-radius: 20px;
+box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+overflow: hidden;
+}
+
+.header {
+background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+color: white;
+padding: 40px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+
+.header::before {
+content: '';
+position: absolute;
+top: -50%;
+left: -50%;
+width: 200%;
+height: 200%;
+background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+background-size: 20px 20px;
+opacity: 0.3;
+}
+
+.header h1 {
+font-size: 2.5em;
+font-weight: 800;
+margin-bottom: 10px;
+position: relative;
+}
+
+.header p {
+font-size: 1.2em;
+opacity: 0.9;
+position: relative;
+}
+
+.content {
+padding: 30px;
+}
+
+.section {
+margin-bottom: 35px;
+border-radius: 15px;
+overflow: hidden;
+box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.section:hover {
+transform: translateY(-3px);
+box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.section-header {
+padding: 20px 25px;
+color: white;
+font-weight: 700;
+font-size: 1.3em;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.section-header .icon {
+font-size: 1.5em;
+}
+
+.section-body {
+padding: 25px;
+background: #fafbfc;
+}
+
+.sec-1 .section-header { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+.sec-2 .section-header { background: linear-gradient(135deg, #e67e22, #d35400); }
+.sec-3 .section-header { background: linear-gradient(135deg, #f39c12, #f1c40f); color: #333; }
+.sec-4 .section-header { background: linear-gradient(135deg, #27ae60, #229954); }
+.sec-5 .section-header { background: linear-gradient(135deg, #16a085, #1abc9c); }
+.sec-6 .section-header { background: linear-gradient(135deg, #2980b9, #3498db); }
+.sec-7 .section-header { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+.sec-8 .section-header { background: linear-gradient(135deg, #2c3e50, #34495e); }
+.sec-9 .section-header { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+.sec-10 .section-header { background: linear-gradient(135deg, #d35400, #e67e22); }
+.sec-11 .section-header { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+.sec-12 .section-header { background: linear-gradient(135deg, #2980b9, #1abc9c); }
+
+.formula-box {
+background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+border-right: 4px solid #3498db;
+padding: 18px;
+margin: 15px 0;
+border-radius: 10px;
+font-family: 'Courier New', monospace;
+font-size: 1.05em;
+line-height: 1.8;
+direction: ltr;
+text-align: left;
+overflow-x: auto;
+}
+
+.example-box {
+background: linear-gradient(135deg, #fff9e6, #fff3cd);
+border: 2px solid #f1c40f;
+border-radius: 12px;
+padding: 20px;
+margin: 15px 0;
+}
+
+.example-title {
+color: #d35400;
+font-weight: 700;
+font-size: 1.1em;
+margin-bottom: 12px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.notes-box {
+background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+border-right: 4px solid #27ae60;
+padding: 18px;
+margin: 15px 0;
+border-radius: 10px;
+}
+
+.notes-title {
+color: #27ae60;
+font-weight: 700;
+margin-bottom: 10px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.warning-box {
+background: linear-gradient(135deg, #ffebee, #ffcdd2);
+border-right: 4px solid #e74c3c;
+padding: 18px;
+margin: 15px 0;
+border-radius: 10px;
+}
+
+.warning-title {
+color: #c0392b;
+font-weight: 700;
+margin-bottom: 10px;
+}
+
+.steps {
+counter-reset: step;
+list-style: none;
+padding: 0;
+}
+
+.steps li {
+position: relative;
+padding: 12px 15px 12px 50px;
+margin: 8px 0;
+background: white;
+border-radius: 8px;
+box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.steps li::before {
+counter-increment: step;
+content: counter(step);
+position: absolute;
+left: 12px;
+top: 50%;
+transform: translateY(-50%);
+width: 28px;
+height: 28px;
+background: linear-gradient(135deg, #667eea, #764ba2);
+color: white;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 700;
+font-size: 0.9em;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+margin: 15px 0;
+background: white;
+border-radius: 10px;
+overflow: hidden;
+box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+th {
+background: linear-gradient(135deg, #667eea, #764ba2);
+color: white;
+padding: 12px;
+font-weight: 600;
+}
+
+td {
+padding: 10px 12px;
+border-bottom: 1px solid #eee;
+text-align: center;
+}
+
+tr:nth-child(even) {
+background: #f8f9fa;
+}
+
+.highlight {
+background: linear-gradient(120deg, #ffeaa7 0%, #ffeaa7 100%);
+padding: 2px 6px;
+border-radius: 4px;
+font-weight: 600;
+}
+
+.badge {
+display: inline-block;
+padding: 4px 12px;
+border-radius: 20px;
+font-size: 0.85em;
+font-weight: 600;
+margin: 3px;
+}
+
+.badge-red { background: #ffebee; color: #c62828; }
+.badge-green { background: #e8f5e9; color: #2e7d32; }
+.badge-blue { background: #e3f2fd; color: #1565c0; }
+.badge-orange { background: #fff3e0; color: #ef6c00; }
+
+.quick-ref {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 15px;
+margin: 20px 0;
+}
+
+.quick-card {
+background: white;
+border-radius: 12px;
+padding: 20px;
+box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+border-top: 4px solid;
+}
+
+.quick-card h4 {
+margin-bottom: 10px;
+font-size: 1.1em;
+}
+
+.footer {
+background: #1e3c72;
+color: white;
+text-align: center;
+padding: 25px;
+font-size: 0.95em;
+}
+
+.copy-btn {
+position: fixed;
+bottom: 30px;
+left: 30px;
+background: linear-gradient(135deg, #667eea, #764ba2);
+color: white;
+border: none;
+padding: 15px 25px;
+border-radius: 50px;
+cursor: pointer;
+font-family: 'Cairo', sans-serif;
+font-weight: 700;
+font-size: 1em;
+box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+transition: all 0.3s ease;
+z-index: 1000;
+}
+
+.copy-btn:hover {
+transform: scale(1.05);
+box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+}
+
+.copy-btn:active {
+transform: scale(0.95);
+}
+
+@media print {
+body { background: white; padding: 0; }
+.container { box-shadow: none; border-radius: 0; }
+.copy-btn { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>📚 مراجعة التحليل العددي</h1>
+<p>ملخص شامل مع الملاحظات والأمثلة - جامعة الشام العالمية</p>
+<p style="margin-top:10px; font-size:0.9em; opacity:0.8;">إعداد: أحمد موالدي | ماجستير رياضيات تطبيقية وعلوم الحاسوب</p>
+</div>
+
+<div class="content">
+
+<!-- Section 1: Bisection -->
+<div class="section sec-1">
+<div class="section-header">
+<span class="icon">🔍</span>
+<span>1. طريقة تنصيف المجالات (Bisection Method)</span>
+</div>
+<div class="section-body">
+<div class="notes-box">
+<div class="notes-title">📝 ملاحظات مهمة:</div>
+<ul style="margin-right: 20px; line-height: 1.8;">
+<li>تعتمد على <span class="highlight">نظرية القيمة الوسطية</span>: إذا كان f(a)·f(b) < 0 فهناك جذر في [a,b]</li>
+<li>الطريقة <span class="highlight">مضمونة التقارب</span> لكنها بطيئة (تقارب خطي)</li>
+<li>عدد التكرارات المطلوب للوصول للدقة ε: n ≥ log₂((b-a)/ε)</li>
+<li>الخطأ في التكرار n: |xₙ - الجذر| ≤ (b-a)/2ⁿ</li>
+</ul>
+</div>
+
+<div class="formula-box">
+<strong>الخطوات:</strong><br>
+1. تحقق: f(a) · f(b) < 0<br>
+2. x₁ = (a + b) / 2<br>
+3. إذا f(a)·f(x₁) < 0 → b = x₁، وإلا a = x₁<br>
+4. كرر حتى |xₙ₊₁ - xₙ| < ε
+</div>
+
+<div class="example-box">
+<div class="example-title">📌 مثال: حل المعادلة ln(x) = -x في [0.5, 0.6] مع ε = 0.009</div>
+<p><strong>الحل:</strong> f(x) = x + ln(x)</p>
+<table>
+<tr><th>n</th><th>a</th><th>b</th><th>xₙ</th><th>f(xₙ)</th><th>الفاصل الجديد</th><th>|xₙ - xₙ₋₁|</th></tr>
+<tr><td>1</td><td>0.5</td><td>0.6</td><td>0.55</td><td>-0.0478</td><td>[0.55, 0.6]</td><td>-</td></tr>
+<tr><td>2</td><td>0.55</td><td>0.6</td><td>0.575</td><td>+0.0216</td><td>[0.55, 0.575]</td><td>0.025</td></tr>
+<tr><td>3</td><td>0.55</td><td>0.575</td><td>0.5625</td><td>-0.0129</td><td>[0.5625, 0.575]</td><td>0.0125</td></tr>
+<tr><td>4</td><td>0.5625</td><td>0.575</td><td>0.56875</td><td>+0.0043</td><td>-</td><td>0.00625 < ε ✓</td></tr>
+</table>
+<p><strong>الجواب النهائي: x ≈ 0.56875</strong></p>
+</div>
+
+<div class="warning-box">
+<div class="warning-title">⚠️ تنبيه:</div>
+<p>إذا كان f(a)·f(b) > 0، قد يكون هناك جذر زوجي (مثل x²) أو لا يوجد جذر!</p>
+</div>
+</div>
+</div>
+
+<!-- Section 2: False Position -->
+<div class="section sec-2">
+<div class="section-header">
+<span class="icon">📐</span>
+<span>2. طريقة الموقع الخاطئ (False Position / Regula Falsi)</span>
+</div>
+<div class="section-body">
+<div class="notes-box">
+<div class="notes-title">📝 ملاحظات مهمة:</div>
+<ul style="margin-right: 20px; line-height: 1.8;">
+<li>تستبدل المنحنى بـ <span class="highlight">وتر (خط مستقيم)</span> بين نقطتي النهاية</li>
+<li>أسرع من Bisection لكن قد تكون بطيئة إذا كانت إحدى النقاط "عالقة"</li>
+<li>مضمونة التقارب مثل Bisection</li>
+<li>تستخدم <span class="highlight">التشابهات المثلثية</span> لإيجاد تقاطع الوتر مع المحور</li>
+</ul>
+</div>
+
+<div class="formula-box">
+<strong>الصيغة:</strong><br>
+x₁ = a - [(b-a) / (f(b)-f(a))] · f(a)<br>
+أو: x₁ = [a·f(b) - b·f(a)] / [f(b) - f(a)]<br><br>
+<strong>ثم:</strong><br>
+إذا f(a)·f(x₁) < 0 → b = x₁<br>
+إذا f(b)·f(x₁) < 0 → a = x₁
+</div>
+
+<div class="example-box">
+<div class="example-title">📌 مثال: حل ln(x) = -x في [0.5, 0.6]</div>
+<p>f(0.5) = -0.1931, f(0.6) = 0.0892</p>
+<div class="formula-box">
+x₁ = 0.5 - [(0.6-0.5)/(0.0892-(-0.1931))] · (-0.1931)<br>
+x₁ = 0.5 + (0.1/0.2823) · 0.1931 = 0.5 + 0.0684 = <strong>0.5684</strong><br><br>
+f(0.5684) = 0.0035 > 0 → الفاصل الجديد [0.5, 0.5684]<br><br>
+x₂ = 0.5 - [(0.5684-0.5)/(0.0035-(-0.1931))] · (-0.1931)<br>
+x₂ = 0.5 + (0.0684/0.1966) · 0.1931 = <strong>0.5672</strong><br><br>
+|x₂ - x₁| = |0.5672 - 0.5684| = 0.0012 < ε ✓
+</div>
+<p><strong>الجواب: x ≈ 0.5672</strong> (أسرع من Bisection!)</p>
+</div>
+
+<div class="warning-box">
+<div class="warning-title">⚠️ مشكلة "النقطة العالقة":</div>
+<p>إذا كانت إحدى النقاط لا تتغير عدة تكرارات، يمكن استخدام طريقة Illinois أو Pegasus لتعديلها.</p>
+</div>
+</div>
+</div>
+
+<!-- Section 3: Newton-Raphson -->
+<div class="section sec-3">
+<div class="section-header">
+<span class="icon">🎯</span>
+<span>3. طريقة نيوتن-رافسون (Newton-Raphson)</span>
+</div>
+<div class="section-body">
+<div class="notes-box">
+<div class="notes-title">📝 ملاحظات مهمة:</div>
+<ul style="margin-right: 20px; line-height: 1.8;">
+<li>تقارب <span class="highlight">تربيعي</span> (أسرع طريقة!)</li>
+<li>تتطلب حساب <span class="highlight">المشتقة الأولى</span> f'(x)</li>
+<li>اختيار x₀ مهم: يجب أن يكون قريباً من الجذر</li>
+<li>إذا كانت f'(x) ≈ 0 قريباً من الجذر → قد تتباعد!</li>
+<li>قاعدة اختيار x₀: إذا f''(a)·f(a) > 0 → x₀ = a، وإلا x₀ = b</li>
+</ul>
+</div>
+
+<div class="formula-box">
+<strong>الصيغة:</strong><br>
+xₙ₊₁ = xₙ - f(xₙ) / f'(xₙ)<br><br>
+<strong>شرط التوقف:</strong> |xₙ₊₁ - xₙ| < ε
+</div>
+
+<div class="example-box">
+<div class="example-title">📌 مثال: حل ln(x) = -x في [0.5, 0.6]</div>
+<p>f(x) = x + ln(x), f'(x) = 1 + 1/x, f''(x) = -1/x²</p>
+<p>f''(0.5)·f(0.5) = (-4)·(-0.1931) = 0.7724 > 0 → <strong>x₀ = 0.5</strong></p>
+<table>
+<tr><th>n</th><th>xₙ</th><th>f(xₙ)</th><th>f'(xₙ)</th><th>h = -f/f'</th><th>xₙ₊₁</th><th>|xₙ₊₁ - xₙ|</th></tr>
+<tr><td>0</td><td>0.5</td><td>-0.1931</td><td>3</td><td>0.0644</td><td>0.5644</td><td>0.0644 > ε</td></tr>
+<tr><td>1</td><td>0.5644</td><td>-0.0076</td><td>2.7718</td><td>0.0027</td><td>0.5671</td><td>0.0027 < ε ✓</td></tr>
+</table>
+<p><strong>الجواب: x ≈ 0.5671</strong> (تقارب سريع جداً!)</p>
+</div>
+
+<div class="warning-box">
+<div class="warning-title">⚠️ حالات الفشل:</div>
+<p>1. f'(x) = 0 عند xₙ → قسمة على صفر!<br>
+2. xₙ خارج المجال → قد يتباعد<br>
+3. الجذر مضاعف (f(x)=f'(x)=0) → التقارب يصبح خطياً</p>
+</div>
+</div>
+</div>
+
+<!-- Section 4: Jacobi -->
+<div class="section sec-4">
+<div class="section-header">
+<span class="icon">🔁</span>
+<span>4. طريقة جاكوبي (Jacobi Method) - أنظمة خطية</span>
+</div>
+<div class="section-body">
+<div class="notes-box">
+<div class="notes-title">📝 ملاحظات مهمة:</div>
+<ul style="margin-right: 20px; line-height: 1.8;">
+<li>تستخدم <span class="highlight">جميع القيم القديمة</span> X⁽ʳ⁾ لحساب X⁽ʳ⁺¹⁾</li>
+<li>شرط التقارب: <span class="highlight">التسيد القطري الصارم</span> (Strict Diagonal Dominance)</li>
+<li>يجب إعادة ترتيب المعادلات إذا لم يتحقق الشرط</li>
+<li>تقارب بطيء نسبياً مقارنة بـ Gauss-Seidel</li>
+</ul>
+</div>
+
+<div class="formula-box">
+<strong>شرط التسيد القطري:</strong> |aᵢᵢ| > Σ|aᵢⱼ| (j≠i) لكل i<br><br>
+<strong>الصيغة:</strong><br>
+xᵢ⁽ʳ⁺¹⁾ = (1/aᵢᵢ) · [bᵢ - Σ(aᵢⱼ · xⱼ⁽ʳ⁾)] (j≠i)
+</div>
+
+<div class="example-box">
+<div class="example-title">📌 مثال: حل النظام</div>
+<div class="formula-box" style="text-align: center;">
+5x₁ - 3x₂ - x₃ = 20<br>
+2x₁ + 7x₂ + 4x₃ = -4<br>
+x₁ - 5x₂ - 8x₃ = 5
+</div>
+<p><strong>التحقق من الشرط:</strong> |5| > |-3|+|-1| = 4 ✓, |7| > |2|+|4| = 6 ✓, |-8| > |1|+|-5| = 6 ✓</p>
+<p><strong>X⁽⁰⁾ = [1, 1, 1]ᵀ</strong></p>
+<table>
+<tr><th>r</th><th>x₁⁽ʳ⁾</th><th>x₂⁽ʳ⁾</th><th>x₃⁽ʳ⁾</th></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>(20+3+1)/5 = 4.8</td><td>(-4-2-4)/7 = -1.4286</td><td>(5-1+5)/(-8) = -1.125</td></tr>
+<tr><td>2</td><td>(20-4.286-1.125)/5 = 2.9178</td><td>(-4-9.6+4.5)/7 = -1.3</td><td>(5-4.8+7.143)/(-8) = 0.8679</td></tr>
+<tr><td>...</td><td colspan="3">بعد 16 تكرار: X = [3, -2, 1]ᵀ</td></tr>
+</table>
+</div>
+</div>
+</div>
+
+<!-- Section 5: Gauss-Seidel -->
+<div class="section sec-5">
+<div class="section-header">
+<span class="icon">⚡</span>
+<span>5. طريقة غاوس-سايدل (Gauss-Seidel Method)</span>
+</div>
+<div class="section-body">
+<div class="notes-box">
+<div class="notes-title">📝 ملاحظات مهمة:</div>
+<ul style="margin-right: 20px; line-height: 1.8;">
+<li>تستخدم <span class="highlight">أحدث القيم المتاحة</span> فور حسابها</li>
+<li>أسرع تقارباً من Jacobi (نصف عدد التكرات تقريباً)</li>
+<li>نفس شرط التقارب: التسيد القطري الصارم</li>
+<li>تعتمد على <span class="highlight">ترتيب المعادلات</span> (يمكن التسريع بـ SOR)</li>
+</ul>
+</div>
+
+<div class="formula-box">
+<strong>الصيغة:</strong><br>
+xᵢ⁽ʳ⁺¹⁾ = (1/aᵢᵢ) · [bᵢ - Σ(aᵢⱼ · xⱼ⁽ʳ⁺¹⁾) (j<i) - Σ(aᵢⱼ · xⱼ⁽ʳ⁾) (j>i)]
+</div>
+
+<div class="example-box">
+<div class="example-title">📌 نفس المثال السابق بـ Gauss-Seidel</div>
+<p><strong>X⁽⁰⁾ = [1, 1, 1]ᵀ</strong></p>
+<table>
+<tr><th>r</th><th>x₁⁽ʳ⁾</th><th>x₂⁽ʳ⁾</th><th>x₃⁽ʳ⁾</th></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>(20+3+1)/5 = 4.8</td><td>(-4-9.6-4)/7 = <strong>-2.5143</strong></td><td>(5-4.8-12.571)/(-8) = <strong>1.5464</strong></td></tr>
+<tr><td>2</td><td>(20-7.543+1.546)/5 = 2.8007</td><td>(-4-5.601-6.186)/7 = -2.2553</td><td>(5-2.801+11.277)/(-8) = 1.1346</td></tr>
+<tr><td>3</td><td>2.8737</td><td>-2.0408</td><td>1.0097</td></tr>
+<tr><td>...</td><td colspan="3">بعد 8 تكرارات: X = [3, -2, 1]ᵀ ✓</td></tr>
+</table>
+<p><strong>ملاحظة:</strong> Gauss-Seidel وصل للحل بـ 8 تكرارات مقابل 16 لـ Jacobi!</p>
+</div>
+</div>
+</div>
+
+<!-- Section 6: General Interpolation -->
+<div class="section sec-6">
+<div class="section-header">
+<span class="icon">📊</span>
+<span>6. الاستيفاء الداخلي - الطريقة العامة</span>
+</div>
+<div class="section-body">
+<div class="notes-box">
+<div class="notes-title">📝 ملاحظات مهمة:</div>
+<ul style="margin-right: 20px; line-height: 1.8;">
+<li>نحل نظام معادلات خطية لإيجاد معاملات كثير الحدود</li>
+<li>كثير الحدود من الدرجة n يمر بـ n+1 نقطة</li>
+<li>الطريقة مكلفة حسابياً للنقاط الكثيرة (O(n³))</li>
+<li>مفيدة للفهم النظري أكثر من العملي</li>
+</ul>
+</div>
+
+<div class="formula-box">
+<strong>الصيغة:</strong> P(x) = a₀ + a₁x + a₂x² + ... + aₙxⁿ<br><br>
+<strong>نظام المعادلات:</strong><br>
+a₀ + a₁x₀ + a₂x₀² + ... = y₀<br>
+a₀ + a₁x₁ + a₂x₁² + ... = y₁<br>
+...<br>
+a₀ + a₁xₙ + a₂xₙ² + ... = yₙ
+</div>
+
+<div class="example-box">
+<div class="example-title">📌 مثال: النقاط (0,-1), (1,2), (2,7)، أوجد P(1.5)</div>
+<div class="formula-box">
+P(x) = a₀ + a₁x + a₂x²<br>
+x=0: a₀ = -1<br>
+x=1: -1 + a₁ + a₂ = 2 → a₁ + a₂ = 3<br>
+x=2: -1 + 2a₁ + 4a₂ = 7 → 2a₁ + 4a₂ = 8<br><br>
+من المعادلتين: a₁ = 2, a₂ = 1<br>
+<strong>P(x) = x² + 2x - 1</strong><br>
+P(1.5) = 2.25 + 3 - 1 = <strong>4.25</strong>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Section 7: Lagrange -->
+<div class="section sec-7">
+<div class="section-header">
+<span class="icon">🎭</span>
+<span>7. طريقة لاغرانج (Lagrange Interpolation)</span>
+</div>
+<div class="section-body">
+<div class="notes-box">
+<div class="notes-title">📝 ملاحظات مهمة:</div>
+<ul style="margin-right: 20px; line-height: 1.8;">
+<li>لا تحتاج لحل نظام معادلات!</li>
+<li>كل قاعدة Lₖ(x) تساوي 1 عند xₖ و 0 عند باقي النقاط</li>
+<li>مفيدة للنقاط القليلة، لكن غير فعالة للإضافة/الحذف</li>
+<li>مشكلة Runge: الاهتزاز عند النقاط المتباعدة</li>
+</ul>
+</div>
+
+<div class="formula-box">
+<strong>الصيغة:</strong><br>
+P(x) = Σ Lₖ(x) · yₖ (k=0 to n)<br><br>
+Lₖ(x) = Π [(x-xᵢ)/(xₖ-xᵢ)] (i≠k)<br><br>
+<strong>خاصية:</strong> Lₖ(xᵢ) = 1 إذا i=k، و 0 إذا i≠k
+</div>
+
+<div class="example-box">
+<div class="example-title">📌 مثال: النقاط (-3,5), (-2,4), (1,-3), (6,5)، أوجد f(3)</div>
+<div class="formula-box">
+L₀(3) = [(3+2)(3-1)(3-6)]/[(−3+2)(−3−1)(−3−6)] = (5·2·−3)/((−1)(−4)(−9)) = −30/−36 = <strong>5/6</strong><br><br>
+L₁(3) = [(3+3)(3-1)(3-6)]/[(−2+3)(−2−1)(−2−6)] = (6·2·−3)/(1·−3·−8) = −36/24 = <strong>−3/2</strong><br><br>
+L₂(3) = [(3+3)(3+2)(3-6)]/[(1+3)(1+2)(1−6)] = (6·5·−3)/(4·3·−5) = −90/−60 = <strong>3/2</strong><br><br>
+L₃(3) = [(3+3)(3+2)(3-1)]/[(6+3)(6+2)(6−1)] = (6·5·2)/(9·8·5) = 60/360 = <strong>1/6</strong><br><br>
+P(3) = (5/6)(5) + (−3/2)(4) + (3/2)(−3) + (1/6)(5)<br>
+= 25/6 − 6 − 9/2 + 5/6 = <strong>−5.5</strong>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Section 8: Newton Forward -->
+<div class="section sec-8">
+<div class="section-header">
+<span class="icon">➡️</span>
+<span>8. طريقة نيوتن بالفروق الأمامية (Newton Forward Differences)</span>
+</div>
+<div class="section-body">
+<div class="notes-box">
+<div class="notes-title">📝 ملاحظات مهمة:</div>
+<ul style="margin-right: 20px; line-height: 1.8;">
+<li>للنقاط ذات <span class="highlight">توزيع متساوٍ</span> (h ثابت)</li>
+<li>مفيدة للاستيفاء عند بداية الجدول (قريب من x₀)</li>
+<li>الفروق الأمامية: Δyᵢ = yᵢ₊₁ - yᵢ</li>
+<li>Δ²yᵢ = Δ(Δyᵢ) = yᵢ₊₂ - 2yᵢ₊₁ + yᵢ</li>
+</ul>
+</div>
+
+<div class="formula-box">
+<strong>الصيغة:</strong><br>
+s = (x - x₀) / h<br>
+Pₙ(x) = y₀ + (s/1!)Δy₀ + [s(s-1)/2!]Δ²y₀ + [s(s-1)(s-2)/3!]Δ³y₀ + ...<br><br>
+أو: Pₙ(x) = Σ (s choose k) · Δᵏy₀ (k=0 to n)
+</div>
+
+<div class="example-box">
+<div class="example-title">📌 مثال: جدول الفروق والقيم عند x=1.5</div>
+<table>
+<tr><th>xᵢ</th><th>yᵢ</th><th>Δyᵢ</th><th>Δ²yᵢ</th><th>Δ³yᵢ</th><th>Δ⁴yᵢ</th></tr>
+<tr><td>0</td><td>0</td><td rowspan="2">16</td><td rowspan="3">16</td><td rowspan="4">-12</td><td rowspan="5">-24</td></tr>
+<tr><td>1</td><td>16</td></tr>
+<tr><td>2</td><td>48</td><td rowspan="2">4</td></tr>
+<tr><td>3</td><td>84</td><td rowspan="2">-32</td><td rowspan="3">-36</td></tr>
+<tr><td>4</td><td>88</td></tr>
+</table>
+<div class="formula-box">
+h = 1, x₀ = 0, s = (1.5-0)/1 = 1.5<br><br>
+P(1.5) = 0 + (1.5/1)(16) + (1.5)(0.5)/2 + (1.5)(0.5)(−0.5)/6 + (1.5)(0.5)(−0.5)(−1.5)/24<br>
+= 0 + 24 + 6 + 0.75 − 0.5625 = <strong>30.1875</strong>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Section 9: Newton Divided -->
+<div class="section sec-9">
+<div class="section-header">
+<span class="icon">➗</span>
+<span>9. طريقة نيوتن بالفروق المقسومة (Newton Divided Differences)</span>
+</div>
+<div class="section-body">
+<div class="notes-box">
+<div class="notes-title">📝 ملاحظات مهمة:</div>
+<ul style="margin-right: 20px; line-height: 1.8;">
+<li>تعمل مع <span class="highlight">أي نقاط</span> (غير متساوية أو متساوية)</li>
+<li>يمكن إضافة نقاط جديدة بسهولة (بإضافة حد فقط)</li>
+<li>الفروق المقسومة: y₀,₁ = (y₁-y₀)/(x₁-x₀)</li>
+<li>y₀,₁,₂ = (y₁,₂ - y₀,₁)/(x₂ - x₀)</li>
+</ul>
+</div>
+
+<div class="formula-box">
+<strong>جدول الفروق المقسومة:</strong><br>
+<table style="font-size:0.85em;">
+<tr><th>xᵢ</th><th>yᵢ</th><th>الفرق الأول</th><th>الفرق الثاني</th><th>الفرق الثالث</th></tr>
+<tr><td>x₀</td><td>y₀</td><td rowspan="2">y₀,₁</td><td rowspan="3">y₀,₁,₂</td><td rowspan="4">y₀,₁,₂,₃</td></tr>
+<tr><td>x₁</td><td>y₁</td></tr>
+<tr><td>x₂</td><td>y₂</td><td rowspan="2">y₁,₂</td></tr>
+<tr><td>x₃</td><td>y₃</td><td rowspan="2">y₂,₃</td><td rowspan="3">y₁,₂,₃</td></tr>
+<tr><td>x₄</td><td>y₄</td></tr>
+</table><br>
+<strong>الصيغة:</strong><br>
+P(x) = y₀ + y₀,₁(x-x₀) + y₀,₁,₂(x-x₀)(x-x₁) + y₀,₁,₂,₃(x-x₀)(x-x₁)(x-x₂) + ...
+</div>
+
+<div class="example-box">
+<div class="example-title">📌 مثال: النقاط (0,8), (1,7), (3,50), (4,118)، أوجد f(2)</div>
+<table>
+<tr><th>xᵢ</th><th>yᵢ</th><th>الفرق الأول</th><th>الفرق الثاني</th><th>الفرق الثالث</th></tr>
+<tr><td>0</td><td>8</td><td rowspan="2">(7-8)/(1-0) = -1</td><td rowspan="3">(21.5+1)/(3-0) = 7.5</td><td rowspan="4">(15.5-7.5)/(4-0) = 2</td></tr>
+<tr><td>1</td><td>7</td></tr>
+<tr><td>3</td><td>50</td><td rowspan="2">(50-7)/(3-1) = 21.5</td></tr>
+<tr><td>4</td><td>118</td><td rowspan="2">(118-50)/(4-3) = 68</td><td rowspan="3">(68-21.5)/(4-1) = 15.5</td></tr>
+</table>
+<div class="formula-box">
+P(x) = 8 + (-1)(x-0) + 7.5(x-0)(x-1) + 2(x-0)(x-1)(x-3)<br><br>
+P(2) = 8 + (-1)(2) + 7.5(2)(1) + 2(2)(1)(-1)<br>
+= 8 - 2 + 15 - 4 = <strong>17</strong>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Section 10: Numerical Differentiation -->
+<div class="section sec-10">
+<div class="section-header">
+<span class="icon">📉</span>
+<span>10. الاشتقاق العددي (Numerical Differentiation)</span>
+</div>
+<div class="section-body">
+<div class="notes-box">
+<div class="notes-title">📝 ملاحظات مهمة:</div>
+<ul style="margin-right: 20px; line-height: 1.8;">
+<li>تعتمد على <span class="highlight">متعددات حدود الاستيفاء</span></li>
+<li>الخطأ يزداد مع اشتقاقات أعلى</li>
+<li>اختيار h مهم: صغير جداً → أخطاء تقريب، كبير → أخطاء تقطع</li>
+<li>الصيغ المركزية أكثر دقة من الأمامية/الخلفية</li>
+</ul>
+</div>
+
+<div class="formula-box">
+<strong>صيغ أمامية (Forward):</strong><br>
+f'(x) ≈ [f(x+h) - f(x)] / h + O(h)<br><br>
+<strong>صيغ خلفية (Backward):</strong><br>
+f'(x) ≈ [f(x) - f(x-h)] / h + O(h)<br><br>
+<strong>صيغ مركزية (Central) - أكثر دقة:</strong><br>
+f'(x) ≈ [f(x+h) - f(x-h)] / (2h) + O(h²)<br>
+f''(x) ≈ [f(x+h) - 2f(x) + f(x-h)] / h² + O(h²)
+</div>
+
+<div class="example-box">
+<div class="example-title">📌 مثال: احسب f'(1) و f''(1) لـ f(x)=x³ باستخدام h=0.1</div>
+<div class="formula-box">
+f(0.9) = 0.729, f(1) = 1, f(1.1) = 1.331<br><br>
+<strong>أمامية:</strong> f'(1) ≈ (1.331-1)/0.1 = 3.31 (خطأ: 0.31)<br>
+<strong>خلفية:</strong> f'(1) ≈ (1-0.729)/0.1 = 2.71 (خطأ: 0.29)<br>
+<strong>مركزية:</strong> f'(1) ≈ (1.331-0.729)/0.2 = 3.01 (خطأ: 0.01) ✓<br><br>
+<strong>f''(1) مركزية:</strong> (1.331 - 2 + 0.729)/0.01 = 0.06/0.01 = <strong>6</strong> ✓ (القيمة الحقيقية = 6)
+</div>
+</div>
+</div>
+</div>
+
+<!-- Section 11: Numerical Integration -->
+<div class="section sec-11">
+<div class="section-header">
+<span class="icon">∫</span>
+<span>11. التكامل العددي (Numerical Integration)</span>
+</div>
+<div class="section-body">
+<div class="notes-box">
+<div class="notes-title">📝 ملاحظات مهمة:</div>
+<ul style="margin-right: 20px; line-height: 1.8;">
+<li><span class="highlight">شبه المنحرف (Trapezoidal):</span> دقة O(h²)، تعمل مع أي دالة</li>
+<li><span class="highlight">سيمبسون 1/3:</span> دقة O(h⁴)، تتطلب عدد زوجي من الفترات</li>
+<li><span class="highlight">سيمبسون 3/8:</span> دقة O(h⁴)، تتطلب عدد من مضاعفات 3</li>
+<li>سيمبسون 1/3 أفضل لنفس عدد النقاط</li>
+</ul>
+</div>
+
+<div class="formula-box">
+<strong>شبه المنحرف:</strong> ∫ₐᵇ f(x)dx ≈ (h/2)[y₀ + 2(y₁+y₂+...+yₙ₋₁) + yₙ]<br><br>
+<strong>سيمبسون 1/3:</strong> ∫ₐᵇ f(x)dx ≈ (h/3)[y₀ + 4(y₁+y₃+...) + 2(y₂+y₄+...) + yₙ]<br>
+(n زوجي)<br><br>
+<strong>سيمبسون 3/8:</strong> ∫ₐᵇ f(x)dx ≈ (3h/8)[y₀ + 3(y₁+y₂+y₄+y₅+...) + 2(y₃+y₆+...) + yₙ]<br>
+(n من مضاعفات 3)
+</div>
+
+<div class="example-box">
+<div class="example-title">📌 مثال: احسب ∫₀² x² dx بـ n=4 (h=0.5)</div>
+<p>النقاط: x = [0, 0.5, 1, 1.5, 2], y = [0, 0.25, 1, 2.25, 4]</p>
+<div class="formula-box">
+<strong>شبه المنحرف:</strong><br>
+= (0.5/2)[0 + 2(0.25+1+2.25) + 4] = 0.25[0 + 7 + 4] = 0.25 × 11 = <strong>2.75</strong><br>
+(الخطأ = |2.667-2.75| = 0.083)<br><br>
+<strong>سيمبسون 1/3:</strong><br>
+= (0.5/3)[0 + 4(0.25+2.25) + 2(1) + 4] = (0.5/3)[0 + 10 + 2 + 4] = (0.5/3) × 16 = <strong>2.667</strong> ✓<br>
+(القيمة الحقيقية = 8/3 ≈ 2.667، خطأ = 0!)
+</div>
+</div>
+</div>
+</div>
+
+<!-- Section 12: Least Squares -->
+<div class="section sec-12">
+<div class="section-header">
+<span class="icon">📈</span>
+<span>12. طريقة المربعات الصغرى (Least Squares Approximation)</span>
+</div>
+<div class="section-body">
+<div class="notes-box">
+<div class="notes-title">📝 ملاحظات مهمة:</div>
+<ul style="margin-right: 20px; line-height: 1.8;">
+<li>تستخدم عندما لا تمر كثيرة الحدود <span class="highlight">بجميع النقاط</span></li>
+<li>تقلل مجموع مربعات الأخطاء: min Σ(yᵢ - P(xᵢ))²</li>
+<li>الخط المستقيم: y = a + bx (أبسط حالة)</li>
+<li>الحل: نظام معادلات طبيعية (Normal Equations)</li>
+</ul>
+</div>
+
+<div class="formula-box">
+<strong>للخط المستقيم y = a + bx:</strong><br>
+na + bΣxᵢ = Σyᵢ<br>
+aΣxᵢ + bΣxᵢ² = Σxᵢyᵢ<br><br>
+<strong>الحل:</strong><br>
+b = [nΣxᵢyᵢ - ΣxᵢΣyᵢ] / [nΣxᵢ² - (Σxᵢ)²]<br>
+a = ȳ - bẋ
+</div>
+
+<div class="example-box">
+<div class="example-title">📌 مثال: أوجد خط التقريب للنقاط (1,2), (2,3), (3,5), (4,6)</div>
+<table>
+<tr><th>xᵢ</th><th>yᵢ</th><th>xᵢ²</th><th>xᵢyᵢ</th></tr>
+<tr><td>1</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td>2</td><td>3</td><td>4</td><td>6</td></tr>
+<tr><td>3</td><td>5</td><td>9</td><td>15</td></tr>
+<tr><td>4</td><td>6</td><td>16</td><td>24</td></tr>
+<tr><td><strong>Σ=10</strong></td><td><strong>Σ=16</strong></td><td><strong>Σ=30</strong></td><td><strong>Σ=47</strong></td></tr>
+</table>
+<div class="formula-box">
+n = 4<br>
+b = [4(47) - 10(16)] / [4(30) - 100] = (188-160)/(120-100) = 28/20 = <strong>1.4</strong><br>
+a = (16/4) - 1.4(10/4) = 4 - 3.5 = <strong>0.5</strong><br><br>
+<strong>y = 0.5 + 1.4x</strong>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Quick Reference -->
+<div style="margin-top: 40px;">
+<h2 style="text-align: center; color: #1e3c72; margin-bottom: 25px; font-size: 1.8em;">🚀 جدول المراجعة السريعة</h2>
+<div class="quick-ref">
+<div class="quick-card" style="border-top-color: #e74c3c;">
+<h4>🔍 Bisection</h4>
+<p><span class="badge badge-green">مضمون</span> <span class="badge badge-orange">بطيء</span></p>
+<p style="font-size:0.9em; margin-top:8px;">x = (a+b)/2<br>f(a)·f(b)<0<br>خطأ: (b-a)/2ⁿ</p>
+</div>
+<div class="quick-card" style="border-top-color: #e67e22;">
+<h4>📐 False Position</h4>
+<p><span class="badge badge-green">مضمون</span> <span class="badge badge-blue">أسرع</span></p>
+<p style="font-size:0.9em; margin-top:8px;">x = [a·f(b)-b·f(a)]/[f(b)-f(a)]<br>مشكلة النقطة العالقة</p>
+</div>
+<div class="quick-card" style="border-top-color: #f1c40f;">
+<h4>🎯 Newton-Raphson</h4>
+<p><span class="badge badge-red">غير مضمون</span> <span class="badge badge-green">تربيعي</span></p>
+<p style="font-size:0.9em; margin-top:8px;">xₙ₊₁ = xₙ - f(xₙ)/f'(xₙ)<br>يحتاج f'(x) و x₀ قريب</p>
+</div>
+<div class="quick-card" style="border-top-color: #27ae60;">
+<h4>🔁 Jacobi</h4>
+<p><span class="badge badge-green">تسيد قطري</span></p>
+<p style="font-size:0.9em; margin-top:8px;">يستخدم X⁽ʳ⁾ القديم كله<br>بطيء لكن موازي</p>
+</div>
+<div class="quick-card" style="border-top-color: #16a085;">
+<h4>⚡ Gauss-Seidel</h4>
+<p><span class="badge badge-green">تسيد قطري</span> <span class="badge badge-blue">أسرع</span></p>
+<p style="font-size:0.9em; margin-top:8px;">يستخدم أحدث قيم<br>أسرع من Jacobi</p>
+</div>
+<div class="quick-card" style="border-top-color: #2980b9;">
+<h4>📊 Lagrange</h4>
+<p><span class="badge badge-blue">لا نظام معادلات</span></p>
+<p style="font-size:0.9em; margin-top:8px;">Lₖ(x) = Π(x-xᵢ)/(xₖ-xᵢ)<br>مشكلة Runge</p>
+</div>
+<div class="quick-card" style="border-top-color: #8e44ad;">
+<h4>➡️ Newton Forward</h4>
+<p><span class="badge badge-orange">h ثابت</span></p>
+<p style="font-size:0.9em; margin-top:8px;">s = (x-x₀)/h<br>P(x) = Σ(s choose k)Δᵏy₀</p>
+</div>
+<div class="quick-card" style="border-top-color: #c0392b;">
+<h4>➗ Newton Divided</h4>
+<p><span class="badge badge-green">أي نقاط</span></p>
+<p style="font-size:0.9em; margin-top:8px;">جدول فروق مقسومة<br>سهل إضافة نقاط</p>
+</div>
+</div>
+</div>
+
+<!-- Exam Tips -->
+<div style="margin-top: 40px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 15px; padding: 30px; color: white;">
+<h2 style="text-align: center; margin-bottom: 20px; font-size: 1.8em;">💡 نصائح ذهبية للامتحان</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+<div style="background: rgba(255,255,255,0.15); border-radius: 10px; padding: 20px;">
+<h4 style="margin-bottom: 10px;">🎯 قبل الحل</h4>
+<ul style="line-height: 1.8; padding-right: 18px;">
+<li>اقرأ السؤال كاملاً</li>
+<li>حدد الطريقة المطلوبة</li>
+<li>تأكد من شروط التقارب</li>
+<li>رتب المعادلات إذا لزم</li>
+</ul>
+</div>
+<div style="background: rgba(255,255,255,0.15); border-radius: 10px; padding: 20px;">
+<h4 style="margin-bottom: 10px;">✏️ أثناء الحل</h4>
+<ul style="line-height: 1.8; padding-right: 18px;">
+<li>اكتب المعادلات بوضوح</li>
+<li>استخدم الآلة الحاسبة بدقة</li>
+<li>احتفظ بـ 4 أرقام عشرية</li>
+<li>تحقق من الشرط في كل خطوة</li>
+</ul>
+</div>
+<div style="background: rgba(255,255,255,0.15); border-radius: 10px; padding: 20px;">
+<h4 style="margin-bottom: 10px;">✅ بعد الحل</h4>
+<ul style="line-height: 1.8; padding-right: 18px;">
+<li>تحقق من الجواب بالتعويض</li>
+<li>تأكد من تحقق شرط التوقف</li>
+<li>قارن مع التوقعات المنطقية</li>
+<li>راجع الأرقام مرة أخرى</li>
+</ul>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="footer">
+<p>بالتوفيق في الامتحان! 🎓</p>
+<p style="margin-top:10px; opacity:0.8; font-size:0.9em;">ملخص مراجعة التحليل العددي - جامعة الشام العالمية</p>
+</div>
+</div>
+
+<button class="copy-btn" onclick="copyToClipboard()">📋 نسخ الكود</button>
+
+<script>
+function copyToClipboard() {
+const html = document.documentElement.outerHTML;
+navigator.clipboard.writeText(html).then(() => {
+const btn = document.querySelector('.copy-btn');
+btn.textContent = '✅ تم النسخ!';
+setTimeout(() => btn.textContent = '📋 نسخ الكود', 2000);
+});
+}
+</script>
+</body>
+</html>
